@@ -18,7 +18,7 @@ COPY . .
 RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build go build -ldflags="-w -s" -o /bin/app
 
 # Stage 2: Minimal runtime container
-FROM alpine:latest
+FROM alpine:3.24
 
 # Create a working directory
 WORKDIR /app
