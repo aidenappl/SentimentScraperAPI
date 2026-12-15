@@ -226,6 +226,10 @@ COMPARE_URL="https://example.com/article" go test ./scraper -tags livecheck -run
 - CI (`.github/workflows/push-to-registry.yml`) builds linux/amd64, pushes
   `registry.appleby.cloud/sentimentscraper:latest`, then calls the Lattice
   deploy URL
+- **PR checks** (`.github/workflows/pr.yml`, APL-653): every PR to `main` runs
+  `gofmt -l`, `go build`, `go vet` and `go test ./...` (no env needed; the
+  `livecheck` tag keeps network tests out). Merging deploys straight away, so
+  wait for it to pass.
 - **Network retries in CI:** the registry and Lattice sit on-prem behind
   Cloudflare on one WAN and ~5% of requests time out or 522, so every call to
   them retries: registry login is a shell `docker login --password-stdin` loop
